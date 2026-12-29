@@ -1,0 +1,193 @@
+numba: yes | seed: 2026 | mode: full
+
+## Validation
+Example 1 (exact): msg{1,2} = 2.8476 | msg{3,4} = 10.981 | att{1,2} = 1.3333
+Example 2 (exact): msg{1,2} = 8.4128 | msg{2,3} = 12.3731
+Example 3 (tree formula): msg of a terminal edge = 5.6579
+Tree with 18 nodes: max |formula - enumeration| = 1.07e-13
+Example 1, M = 20000: max |estimate - exact| (msg) = 0.0532
+Original code, M = 20000: max |estimate - exact| (msg) = 0.0766
+
+## Experiment 1: accuracy
+ER n=16: n = 16, |E| = 19, exact values in 1.6 s, 20 replicates in 0.1 s
+ER n=17: n = 17, |E| = 20, exact values in 3.2 s, 20 replicates in 0.1 s
+ER n=18: n = 18, |E| = 21, exact values in 6.0 s, 20 replicates in 0.2 s
+ER n=19: n = 19, |E| = 21, exact values in 7.2 s, 20 replicates in 0.2 s
+ER n=20: n = 20, |E| = 21, exact values in 6.5 s, 20 replicates in 0.2 s
+BA n=16: n = 16, |E| = 18, exact values in 0.5 s, 20 replicates in 0.1 s
+BA n=17: n = 17, |E| = 19, exact values in 1.3 s, 20 replicates in 0.1 s
+BA n=18: n = 18, |E| = 20, exact values in 2.4 s, 20 replicates in 0.2 s
+BA n=19: n = 19, |E| = 21, exact values in 5.8 s, 20 replicates in 0.1 s
+BA n=20: n = 20, |E| = 21, exact values in 6.5 s, 20 replicates in 0.2 s
+WS n=16: n = 16, |E| = 16, exact values in 0.1 s, 20 replicates in 0.1 s
+WS n=17: n = 17, |E| = 17, exact values in 0.3 s, 20 replicates in 0.1 s
+WS n=18: n = 18, |E| = 18, exact values in 0.7 s, 20 replicates in 0.1 s
+WS n=19: n = 19, |E| = 19, exact values in 1.6 s, 20 replicates in 0.2 s
+WS n=20: n = 20, |E| = 20, exact values in 3.6 s, 20 replicates in 0.2 s
+Tree n=100: n = 100, |E| = 99, exact values in 0.0 s, 20 replicates in 0.8 s
+Tree n=1000: n = 1000, |E| = 999, exact values in 0.0 s, 20 replicates in 7.3 s
+Tree n=10000: n = 10000, |E| = 9999, exact values in 0.4 s, 20 replicates in 85.8 s
+
+Slope of log(maximum error) against log(M):
+measure           msg  msg_INT  msg_CON  att  att_INT  att_CON
+group                                                         
+Small networks  -0.50    -0.51    -0.50 -0.5    -0.50    -0.50
+Tree, n = 100   -0.52    -0.52    -0.52  NaN    -0.50    -0.50
+Tree, n = 1000  -0.53    -0.53    -0.56  NaN    -0.48    -0.48
+Tree, n = 10000 -0.59    -0.59    -0.61  NaN    -0.49    -0.49
+
+Mean relative error over the edges (%):
+measure                   msg  msg_INT  msg_CON   att  att_INT  att_CON
+group           M                                                      
+Small networks  10      34.85    64.53    27.00  7.10    45.72    16.94
+                30      20.33    38.04    15.68  4.07    26.05     9.73
+                100     11.10    21.03     8.54  2.24    14.22     5.29
+                300      6.49    12.11     4.97  1.31     8.35     3.09
+                1000     3.51     6.61     2.71  0.69     4.54     1.68
+                3000     2.01     3.81     1.54  0.41     2.67     0.98
+                10000    1.11     2.09     0.85  0.22     1.45     0.54
+Tree, n = 100   10      53.84    63.45    44.16  0.00    28.91    14.64
+                30      31.26    36.86    25.84  0.00    16.93     8.56
+                100     16.81    19.97    13.86  0.00     8.97     4.62
+                300      9.86    11.50     8.24  0.00     5.20     2.63
+                1000     5.39     6.34     4.49  0.00     2.95     1.47
+                3000     3.18     3.77     2.64  0.00     1.70     0.87
+                10000    1.67     2.00     1.38  0.00     0.90     0.45
+Tree, n = 1000  10      93.47    99.97    83.48  0.00    29.11    14.93
+                30      55.68    59.60    49.32  0.00    16.65     8.54
+                100     30.35    32.45    26.86  0.00     9.17     4.72
+                300     17.25    18.49    15.27  0.00     5.20     2.67
+                1000     9.55    10.21     8.43  0.00     2.87     1.47
+                3000     5.49     5.91     4.85  0.00     1.67     0.86
+                10000    3.01     3.22     2.66  0.00     0.92     0.47
+Tree, n = 10000 10     130.41   135.31   123.06  0.00    28.83    14.79
+                30      95.04    98.80    88.67  0.00    16.37     8.43
+                100     54.79    57.17    50.77  0.00     9.00     4.63
+                300     31.61    32.99    29.33  0.00     5.18     2.66
+                1000    17.28    18.08    16.03  0.00     2.84     1.46
+                3000     9.98    10.43     9.26  0.00     1.63     0.84
+                10000    5.45     5.69     5.06  0.00     0.90     0.46
+
+Observed maximum error / Hoeffding bound (95 %, simultaneous):
+measure                    msg  msg_INT  msg_CON      att  att_INT  att_CON
+group           M                                                          
+Small networks  10     1.9e-01  1.8e-01  3.5e-01  4.0e-01  4.7e-01  5.1e-01
+                30     1.9e-01  1.8e-01  3.6e-01  4.0e-01  4.8e-01  5.2e-01
+                100    1.9e-01  1.7e-01  3.5e-01  4.1e-01  4.7e-01  5.2e-01
+                300    1.9e-01  1.7e-01  3.6e-01  4.2e-01  4.8e-01  5.2e-01
+                1000   1.9e-01  1.7e-01  3.6e-01  4.1e-01  4.7e-01  5.2e-01
+                3000   1.9e-01  1.7e-01  3.7e-01  4.1e-01  4.8e-01  5.2e-01
+                10000  1.8e-01  1.7e-01  3.6e-01  4.1e-01  4.7e-01  5.2e-01
+Tree, n = 100   10     1.9e-01  1.9e-01  3.7e-01  0.0e+00  6.2e-01  6.2e-01
+                30     1.7e-01  1.7e-01  3.4e-01  0.0e+00  6.0e-01  6.0e-01
+                100    1.8e-01  1.8e-01  3.1e-01  0.0e+00  6.3e-01  6.3e-01
+                300    1.7e-01  1.7e-01  3.2e-01  0.0e+00  6.4e-01  6.4e-01
+                1000   1.6e-01  1.6e-01  3.5e-01  0.0e+00  6.0e-01  6.0e-01
+                3000   1.6e-01  1.6e-01  3.2e-01  0.0e+00  6.1e-01  6.1e-01
+                10000  1.6e-01  1.5e-01  3.1e-01  0.0e+00  6.0e-01  6.0e-01
+Tree, n = 1000  10     1.6e-01  1.6e-01  3.3e-01  0.0e+00  6.4e-01  6.4e-01
+                30     1.2e-01  1.2e-01  2.9e-01  0.0e+00  6.7e-01  6.7e-01
+                100    1.2e-01  1.2e-01  2.5e-01  0.0e+00  6.9e-01  6.9e-01
+                300    1.2e-01  1.2e-01  2.2e-01  0.0e+00  6.8e-01  6.8e-01
+                1000   1.3e-01  1.3e-01  2.2e-01  0.0e+00  7.0e-01  7.0e-01
+                3000   1.2e-01  1.2e-01  2.1e-01  0.0e+00  7.2e-01  7.2e-01
+                10000  1.2e-01  1.2e-01  2.2e-01  0.0e+00  7.4e-01  7.4e-01
+Tree, n = 10000 10     1.2e-01  1.2e-01  2.5e-01  0.0e+00  7.0e-01  7.0e-01
+                30     1.0e-01  1.0e-01  2.1e-01  0.0e+00  7.4e-01  7.4e-01
+                100    9.0e-02  9.0e-02  1.7e-01  0.0e+00  7.5e-01  7.5e-01
+                300    7.2e-02  7.2e-02  1.5e-01  0.0e+00  7.4e-01  7.4e-01
+                1000   6.7e-02  6.7e-02  1.3e-01  0.0e+00  7.4e-01  7.4e-01
+                3000   6.5e-02  6.5e-02  1.3e-01  0.0e+00  7.4e-01  7.4e-01
+                10000  6.6e-02  6.6e-02  1.2e-01  0.0e+00  7.5e-01  7.5e-01
+
+M* = 10000: smallest M with mean relative error <= 5 % for message and attachment (Small networks; Tree, n = 100; Tree, n = 1000).
+
+## Experiment 2: time per permutation (M* = 10000)
+ER n = 100, |E| = 283: 0.0062 ms/perm with early stopping, 0.0065 without (saving 5 %); total for M* = 0.1 s
+ER n = 299, |E| = 884: 0.0232 ms/perm with early stopping, 0.0238 without (saving 2 %); total for M* = 0.2 s
+ER n = 998, |E| = 2956: 0.0896 ms/perm with early stopping, 0.0755 without (saving -19 %); total for M* = 0.9 s
+ER n = 2994, |E| = 9062: 0.2790 ms/perm with early stopping, 0.2810 without (saving 1 %); total for M* = 2.8 s
+ER n = 9980, |E| = 30042: 0.9803 ms/perm with early stopping, 1.0217 without (saving 4 %); total for M* = 9.8 s
+ER n = 29937, |E| = 89456: 3.4953 ms/perm with early stopping, 3.5253 without (saving 1 %); total for M* = 35.0 s
+ER n = 99758, |E| = 299721: 18.7597 ms/perm with early stopping, 19.6715 without (saving 5 %); total for M* = 187.6 s
+BA n = 100, |E| = 291: 0.0080 ms/perm with early stopping, 0.0084 without (saving 5 %); total for M* = 0.1 s
+BA n = 300, |E| = 891: 0.0193 ms/perm with early stopping, 0.0227 without (saving 15 %); total for M* = 0.2 s
+BA n = 1000, |E| = 2991: 0.0873 ms/perm with early stopping, 0.0855 without (saving -2 %); total for M* = 0.9 s
+BA n = 3000, |E| = 8991: 0.2399 ms/perm with early stopping, 0.2669 without (saving 10 %); total for M* = 2.4 s
+BA n = 10000, |E| = 29991: 0.9338 ms/perm with early stopping, 0.9706 without (saving 4 %); total for M* = 9.3 s
+BA n = 30000, |E| = 89991: 3.4802 ms/perm with early stopping, 3.2745 without (saving -6 %); total for M* = 34.8 s
+BA n = 100000, |E| = 299991: 18.3609 ms/perm with early stopping, 18.6641 without (saving 2 %); total for M* = 183.6 s
+WS n = 100, |E| = 300: 0.0079 ms/perm with early stopping, 0.0088 without (saving 9 %); total for M* = 0.1 s
+WS n = 300, |E| = 900: 0.0248 ms/perm with early stopping, 0.0222 without (saving -12 %); total for M* = 0.2 s
+WS n = 1000, |E| = 3000: 0.0919 ms/perm with early stopping, 0.0916 without (saving -0 %); total for M* = 0.9 s
+WS n = 3000, |E| = 9000: 0.2874 ms/perm with early stopping, 0.2911 without (saving 1 %); total for M* = 2.9 s
+WS n = 10000, |E| = 30000: 1.0116 ms/perm with early stopping, 1.0565 without (saving 4 %); total for M* = 10.1 s
+WS n = 30000, |E| = 90000: 4.0432 ms/perm with early stopping, 3.4200 without (saving -18 %); total for M* = 40.4 s
+WS n = 100000, |E| = 300000: 26.2879 ms/perm with early stopping, 19.1567 without (saving -37 %); total for M* = 262.9 s
+
+Slope of log(time per permutation) against log|E|:
+  BA, without early stopping: 1.10
+  BA, with early stopping: 1.11
+  ER, without early stopping: 1.13
+  ER, with early stopping: 1.12
+  WS, without early stopping: 1.10
+  WS, with early stopping: 1.15
+
+## Experiment 3: stability of the ranking (n = 200, M* = 10000, reference with 400000 permutations, 4 estimates per network)
+ER, mean degree 4: done
+ER, mean degree 10: done
+BA, mean degree 4: done
+BA, mean degree 10: done
+WS, mean degree 4: done
+WS, mean degree 10: done
+
+Mean Kendall tau against the reference (and edges shared by the top-ten lists):
+                   n       m    msg  msg_INT  msg_CON    att  att_INT  att_CON  top10_msg  top10_att
+network                                                                                             
+ER, degree 4   197.0   401.0  0.849    0.875    0.963  0.958    0.947    0.950        9.6        8.4
+ER, degree 10  200.0   988.0  0.702    0.642    0.927  0.896    0.822    0.925        8.6        8.9
+BA, degree 4   200.0   396.0  0.888    0.930    0.948  0.959    0.964    0.933        8.6        8.5
+BA, degree 10  200.0   975.0  0.889    0.792    0.946  0.946    0.896    0.955        6.6        6.8
+WS, degree 4   200.0   400.0  0.914    0.912    0.916  0.918    0.942    0.721        8.4        8.6
+WS, degree 10  200.0  1000.0  0.715    0.717    0.772  0.722    0.758    0.739        5.6        6.3
+
+## Experiment 4: share of intermediation (M = 10000)
+Share of the total centrality due to intermediation (%, mean and SD):
+                   msg_mean  msg_sd  att_mean  att_sd
+n    degree model                                    
+200  4      BA         35.6     1.2      20.2     0.6
+            ER         49.0     1.5      25.1     0.4
+            WS         74.8     1.3      27.9     0.1
+     6      BA         33.9     0.9      20.3     0.4
+            ER         47.3     0.7      24.8     0.2
+            WS         68.3     1.0      26.7     0.0
+     10     BA         34.4     0.7      21.0     0.3
+            ER         46.9     0.4      24.7     0.1
+            WS         61.3     0.7      25.8     0.0
+1000 4      BA         35.9     0.5      19.8     0.3
+            ER         51.3     0.4      25.4     0.1
+            WS         79.9     0.7      28.2     0.0
+     6      BA         34.2     0.7      20.1     0.3
+            ER         49.7     0.6      25.0     0.1
+            WS         73.5     0.5      27.0     0.0
+     10     BA         33.7     0.5      20.4     0.2
+            ER         49.2     0.2      24.9     0.1
+            WS         66.0     0.2      26.1     0.0
+
+Kruskal-Wallis test across topologies (ER, BA, WS):
+  n = 200, mean degree 4, share_msg: p = 4.1e-12
+  n = 200, mean degree 4, share_att: p = 4.1e-12
+  n = 200, mean degree 6, share_msg: p = 4.1e-12
+  n = 200, mean degree 6, share_att: p = 4.1e-12
+  n = 200, mean degree 10, share_msg: p = 4.1e-12
+  n = 200, mean degree 10, share_att: p = 4.1e-12
+  n = 1000, mean degree 4, share_msg: p = 2.5e-06
+  n = 1000, mean degree 4, share_att: p = 2.5e-06
+  n = 1000, mean degree 6, share_msg: p = 2.5e-06
+  n = 1000, mean degree 6, share_att: p = 2.5e-06
+  n = 1000, mean degree 10, share_msg: p = 2.5e-06
+  n = 1000, mean degree 10, share_att: p = 2.5e-06
+
+Spearman correlation between the minimum degree of the endpoints of an edge and its share of intermediation (message, all networks): rho = 0.42
+
+Results in C:\Pruebas\ARTICULOS\Edge Centrality\Experimentos_Computacional\Github\resultados_vshapley_en
