@@ -120,7 +120,7 @@ If you use this code, please cite the paper:
 
 ## Licence
 
-[To be added, e.g. MIT.]
+This code is released under the MIT Licence. See the [LICENSE](LICENSE) file for details.
 
 ## Contact
 
