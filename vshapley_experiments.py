@@ -14,7 +14,7 @@ Experiments
      a) 15 small networks (ER, BA, WS; 16-20 nodes) with exact values obtained
         by enumerating the 2^|E| subsets of edges.
      b) Random trees with 100, 1000 and 10000 nodes with exact values given by
-        the closed forms of Section 3.1 (and the one for intermediation).
+        the closed forms of Section 3.2.
   2. Computing time per permutation against |E| (ER, BA, WS, mean degree 6),
      with and without early stopping.
   3. Stability of the ranking: Kendall's tau between 4 estimates with M*
