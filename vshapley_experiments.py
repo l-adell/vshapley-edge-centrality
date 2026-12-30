@@ -283,7 +283,7 @@ def exact_enumeration(eg, max_edges=21):
 
 
 def exact_tree(eg):
-    """Exact values on a tree (Section 3.1 and the intermediation lemma):
+    """Exact values on a tree (Section 3.2):
       msg_e     = sum_{i,j: e on the path} 2/d(i,j)
       msg_INT_e = the same sum without the pairs containing an endpoint of e
       att_e     = 2
