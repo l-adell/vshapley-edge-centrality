@@ -537,7 +537,7 @@ def experiment1(out, log, rng, M_grid, R, tree_sizes):
         log(f"{name}: n = {eg.n}, |E| = {eg.m}, exact values in {t_ex:.1f} s, "
             f"{R} replicates in {time.perf_counter() - t0:.1f} s")
     df = pd.DataFrame(rows)
-    df.to_csv(out / "exp1_precision.csv", index=False)
+    df.to_csv(out / "exp1_accuracy.csv", index=False)
 
     # Summary: mean over replicates and, for the small networks, over networks
     per_net = df.groupby(["group", "network", "M", "measure"], as_index=False).agg(
@@ -550,7 +550,7 @@ def experiment1(out, log, rng, M_grid, R, tree_sizes):
         max_abs=("max_abs", "mean"), mean_rel=("mean_rel", "mean"),
         max_rel=("max_rel", "mean"), hoeff_rel=("hoeff_rel", "mean"),
         eps_hoeff=("eps_hoeff", "mean"))
-    summ.to_csv(out / "exp1_resumen.csv", index=False)
+    summ.to_csv(out / "exp1_summary.csv", index=False)
 
     # Log-log slope of the maximum error against M
     log("\nSlope of log(maximum error) against log(M):")
@@ -676,7 +676,7 @@ def experiment2(out, log, rng, M, n_list, reps=3, budget=3e7):
                 f"{r0['ms_per_perm']:.4f} without (saving {100*(1-r1['ms_per_perm']/r0['ms_per_perm']):.0f} %); "
                 f"total for M* = {r1['total_s_for_Mstar']:.1f} s")
     df = pd.DataFrame(rows)
-    df.to_csv(out / "exp2_tiempos.csv", index=False)
+    df.to_csv(out / "exp2_times.csv", index=False)
     log("\nSlope of log(time per permutation) against log|E|:")
     for (model, early), d in df.groupby(["model", "early_stop"]):
         s = np.polyfit(np.log(d["m"]), np.log(d["ms_per_perm"]), 1)[0]
@@ -718,7 +718,7 @@ def plot_exp2(df, out):
     ax.set_ylabel("Time per permutation (ms)")
     ax.margins(0.04)
     fig.legend(loc="outside lower center", ncols=2)
-    fig.savefig(out / "fig2_tiempo_vs_E.png")
+    fig.savefig(out / "fig2_time_vs_E.png")
     plt.close(fig)
 
 
@@ -781,7 +781,7 @@ def experiment4(out, log, rng, M, sizes=((200, 20), (1000, 10)), degrees=(4, 6, 
                             edge_rows.append(dict(model=model, n=n, degree=deg, min_deg=dmin[k],
                                                   int_share_msg=est[1, k] / est[0, k]))
     df = pd.DataFrame(rows)
-    df.to_csv(out / "exp4_intermediacion.csv", index=False)
+    df.to_csv(out / "exp4_intermediation.csv", index=False)
     summ = df.groupby(["n", "degree", "model"]).agg(
         msg_mean=("share_msg", "mean"), msg_sd=("share_msg", "std"),
         att_mean=("share_att", "mean"), att_sd=("share_att", "std")).round(1)
@@ -838,7 +838,7 @@ def plot_exp4(df, out, degrees):
             if j == 0:
                 ax.set_ylabel("Intermediation share (%)")
     fig.legend(loc="outside lower center", ncols=3)
-    fig.savefig(out / "fig4_intermediacion.png")
+    fig.savefig(out / "fig4_intermediation.png")
     plt.close(fig)
 
 
